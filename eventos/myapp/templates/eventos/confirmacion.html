@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Evento Registrado</h2>
+<p>El evento <strong>{{ evento.nombre }}</strong> ha sido registrado con éxito.</p>
+<a href="{% url 'registrar_evento' %}" class="btn btn-primary">Registrar otro evento</a>
+{% endblock %}

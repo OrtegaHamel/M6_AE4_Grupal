@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Registrar Evento</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ evento_form.non_field_errors }}
+        <label for="id_nombre" class="form-label">Nombre del Evento</label>
+        {{ evento_form.nombre }}
+        <div class="text-danger">{{ evento_form.nombre.errors }}</div>
+    </div>
+    <div class="mb-3">
+        <label for="id_fecha" class="form-label">Fecha</label>
+        {{ evento_form.fecha }}
+        <div class="text-danger">{{ evento_form.fecha.errors }}</div>
+    </div>
+    <div class="mb-3">
+        <label for="id_ubicacion" class="form-label">Ubicación</label>
+        {{ evento_form.ubicacion }}
+        <div class="text-danger">{{ evento_form.ubicacion.errors }}</div>
+    </div>
+
+    <h3>Participantes</h3>
+    {% if error_participantes %}
+    <div class="text-danger mb-3">
+        {{ error_participantes }}
+    </div>
+    {% endif %}
+    
+    {{ participante_formset.management_form }}
+    {% for form in participante_formset %}
+    <div class="participante mb-3 border p-3 rounded">
+        <div class="row">
+            <div class="col-md-5">
+                <label class="form-label">Nombre</label>
+                {{ form.nombre }}
+                <div class="text-danger">{{ form.nombre.errors }}</div>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Correo</label>
+                {{ form.correo }}
+                <div class="text-danger">{{ form.correo.errors }}</div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}
